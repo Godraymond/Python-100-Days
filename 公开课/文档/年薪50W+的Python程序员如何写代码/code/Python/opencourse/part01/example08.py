@@ -14,10 +14,15 @@ def singleton(cls):
                     instances[cls] = cls(*args, **kwargs)
         return instances[cls]
 
+    return wrapper
+
 
 @singleton
 class President:
     pass
 
 
-President = President.__wrapped__
+if __name__ == '__main__':
+    p1 = President()
+    p2 = President()
+    print(p1 is p2)  # True - same singleton instance
